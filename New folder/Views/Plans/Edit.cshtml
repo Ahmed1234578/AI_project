@@ -1,0 +1,51 @@
+@model GymManagement.ViewModels.Plans.UpdatePlanViewModel
+
+@{
+    ViewData["Title"] = "Edit Plan";
+    var planId = ViewBag.PlanId;
+}
+
+<div class="container py-4">
+    <h2 class="mb-4">Edit Plan</h2>
+
+    <form asp-action="Edit" asp-controller="Plans" asp-route-id="@planId" method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="PlanName" class="form-label"></label>
+                <input asp-for="PlanName" class="form-control" />
+                <span asp-validation-for="PlanName" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Price" class="form-label"></label>
+                <input asp-for="Price" type="number" step="0.01" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="DurationDays" class="form-label"></label>
+                <input asp-for="DurationDays" type="number" class="form-control" />
+                <span asp-validation-for="DurationDays" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" rows="3" class="form-control"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a asp-action="Index" asp-controller="Plans" class="btn btn-secondary">Back to Plans</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
